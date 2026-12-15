@@ -22,7 +22,8 @@ function App() {
     };
 
     const observer = new IntersectionObserver(handleIntersection, {
-      threshold: 0.3,
+      rootMargin: '-40% 0px -40% 0px',
+      threshold: 0,
     });
 
     sections.forEach((id) => {
