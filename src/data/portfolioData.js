@@ -212,4 +212,15 @@ export const projects = [
     liveUrl: 'https://thongchai-dev.vercel.app',
     githubUrl: 'https://github.com/Devving88/-Thongchai.dev',
   },
+  {
+    id: '12',
+    title: 'Agy Telegram Bot (AI & Classroom Assistant)',
+    category: 'Automation & Bot',
+    description: 'บอท Telegram สำหรับสั่งงานผู้ช่วย AI ผ่านแชท พร้อมระบบยืนยันสิทธิ์เฉพาะเจ้าของบัญชี และเชื่อมต่อ Google Classroom / Google Drive อัตโนมัติ',
+    image: 'https://images.unsplash.com/photo-1611746872915-64382b5c76da?auto=format&fit=crop&w=800&q=80',
+    techStack: ['Python', 'Telegram Bot API', 'Google Classroom API', 'Google Drive API'],
+    client: 'Personal Automation Project',
+    liveUrl: '',
+    githubUrl: 'https://github.com/Devving88/agy-telegram-bot',
+  },
 ];
