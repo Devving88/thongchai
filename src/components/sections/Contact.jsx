@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { SectionTitle } from '../common/SectionTitle';
 import { ScrollReveal } from '../common/ScrollReveal';
@@ -57,6 +57,7 @@ export const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const socialIcons = {
     github: GithubIcon,
@@ -71,12 +72,33 @@ export const Contact = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMessage('');
 
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.details.Email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          _subject: `[Portfolio Contact] ${formData.subject}`,
+          _template: 'table',
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Failed to send message');
+      }
+
       setIsSubmitted(true);
       try {
         confetti({
@@ -91,8 +113,14 @@ export const Contact = () => {
 
       setTimeout(() => {
         setIsSubmitted(false);
-      }, 5000);
-    }, 800);
+      }, 6000);
+    } catch (err) {
+      setErrorMessage(
+        err?.message || `Unable to send message right now. Please email ${personalInfo.details.Email} directly.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -214,6 +242,16 @@ export const Contact = () => {
               <CheckCircle size={22} className="shrink-0" />
               <span className="font-semibold text-sm sm:text-base">
                 Thank you! Your message has been sent successfully.
+              </span>
+            </div>
+          )}
+
+          {/* Error Banner */}
+          {errorMessage && (
+            <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center gap-3 text-red-400 animate-fadeIn">
+              <AlertCircle size={22} className="shrink-0" />
+              <span className="font-semibold text-sm sm:text-base">
+                {errorMessage}
               </span>
             </div>
           )}

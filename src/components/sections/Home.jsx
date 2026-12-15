@@ -167,7 +167,7 @@ export const Home = (props) => {
             {/* Social Links Row */}
             <div className="flex items-center gap-3">
               {Object.entries(personalInfo.socialLinks).map(([platform, url]) => {
-                const IconComponent = socialIcons[platform] || Github;
+                const IconComponent = socialIcons[platform] || GithubIcon;
                 return (
                   <a
                     key={platform}
