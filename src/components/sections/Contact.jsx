@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { SectionTitle } from '../common/SectionTitle';
 import { ScrollReveal } from '../common/ScrollReveal';
@@ -15,61 +15,38 @@ export const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
+  const [gmailFallbackUrl, setGmailFallbackUrl] = useState('');
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setErrorMessage('');
 
+    const to = personalInfo.details.Email;
+    const subject = formData.subject.trim();
+    const body = `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`;
+
+    const mailtoUrl = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    setGmailFallbackUrl(gmailUrl);
+    window.location.href = mailtoUrl;
+
+    setIsSubmitting(false);
+    setIsSubmitted(true);
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.details.Email}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-          _subject: `[Portfolio Contact] ${formData.subject}`,
-          _template: 'table',
-        }),
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
       });
-
-      const data = await response.json();
-      if (!response.ok || data.success === 'false' || data.success === false) {
-        throw new Error(data.message || 'Failed to send message');
-      }
-
-      setIsSubmitted(true);
-      try {
-        confetti({
-          particleCount: 100,
-          spread: 70,
-          origin: { y: 0.6 },
-        });
-      } catch {
-        // Fallback if confetti is not available
-      }
-      setFormData({ name: '', email: '', subject: '', message: '' });
-
-      setTimeout(() => {
-        setIsSubmitted(false);
-      }, 6000);
-    } catch (err) {
-      setErrorMessage(
-        err?.message || `Unable to send message right now. Please email ${personalInfo.details.Email} directly.`
-      );
-    } finally {
-      setIsSubmitting(false);
+    } catch {
+      // Fallback if confetti is not available
     }
+    setFormData({ name: '', email: '', subject: '', message: '' });
   };
 
   return (
@@ -184,21 +161,23 @@ export const Contact = () => {
         <ScrollReveal delay={300} className="lg:col-span-7 bg-dark-900/50 p-6 sm:p-8 rounded-3xl border border-white/5 shadow-2xl">
           {/* Success Banner */}
           {isSubmitted && (
-            <div className="mb-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-3 text-emerald-400 animate-fadeIn">
-              <CheckCircle size={22} className="shrink-0" />
-              <span className="font-semibold text-sm sm:text-base">
-                Thank you! Your message has been sent successfully.
-              </span>
-            </div>
-          )}
-
-          {/* Error Banner */}
-          {errorMessage && (
-            <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center gap-3 text-red-400 animate-fadeIn">
-              <AlertCircle size={22} className="shrink-0" />
-              <span className="font-semibold text-sm sm:text-base">
-                {errorMessage}
-              </span>
+            <div className="mb-6 p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-emerald-400 animate-fadeIn">
+              <div className="flex items-center gap-3">
+                <CheckCircle size={22} className="shrink-0" />
+                <span className="font-semibold text-sm sm:text-base">
+                  Email draft ready! If your mail app didn&apos;t open, use Gmail:
+                </span>
+              </div>
+              {gmailFallbackUrl && (
+                <a
+                  href={gmailFallbackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold uppercase tracking-wider shrink-0 text-center transition-colors"
+                >
+                  Open in Gmail
+                </a>
+              )}
             </div>
           )}
 

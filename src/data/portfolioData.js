@@ -212,15 +212,4 @@ export const projects = [
     liveUrl: 'https://thongchai-dev.vercel.app',
     githubUrl: 'https://github.com/Devving88/-Thongchai.dev',
   },
-  {
-    id: '12',
-    title: 'Baifern - 2 Months Anniversary Web',
-    category: 'Frontend & UI',
-    description: 'เว็บไซต์ความทรงจำวันครบรอบแบบอินเทอร์แอคทีฟ พร้อมแกลเลอรีรูปภาพและแอนิเมชันเฉพาะตัว',
-    image: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80',
-    techStack: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
-    client: 'Personal Project',
-    liveUrl: 'https://baifern.vercel.app',
-    githubUrl: 'https://github.com/Devving88/lover',
-  },
 ];

@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ExternalLink } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 
@@ -21,7 +22,7 @@ export const ProjectModal = ({ project, onClose }) => {
 
   if (!project) return null;
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-fadeIn"
       onClick={onClose}
@@ -112,6 +113,7 @@ export const ProjectModal = ({ project, onClose }) => {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
