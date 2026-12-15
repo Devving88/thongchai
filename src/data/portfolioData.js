@@ -99,7 +99,7 @@ export const projects = [
     image: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80',
     techStack: ['Python', 'Streamlit', 'YOLO / OpenCV', 'Machine Learning'],
     client: 'Academic Data Science Project',
-    liveUrl: 'https://bottle-detection-ef.streamlit.app/',
+    liveUrl: 'https://bottle-detection-9akynqyz45p8pjasf2fb6t.streamlit.app/',
     githubUrl: 'https://github.com/Devving88',
   },
   {
@@ -110,7 +110,7 @@ export const projects = [
     image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80',
     techStack: ['PHP', 'MySQL', 'JavaScript', 'HTML/CSS', 'Render'],
     client: 'Coursework / Fullstack Project',
-    liveUrl: '',
+    liveUrl: 'https://gym-system-final.onrender.com',
     githubUrl: 'https://github.com/Devving88',
   },
   {
