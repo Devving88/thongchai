@@ -99,7 +99,7 @@ export const projects = [
     image: 'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=800&q=80',
     techStack: ['Python', 'FastAPI', 'YOLO / OpenCV', 'Docker', 'Raspberry Pi'],
     client: 'Academic Data Science Project',
-    liveUrl: 'https://colin-comparisons-tail-profits.trycloudflare.com',
+    liveUrl: 'https://bottle.thongchai.online',
     githubUrl: 'https://github.com/Devving88/bottle-detection-fastapi',
   },
   {
