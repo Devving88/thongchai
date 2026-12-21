@@ -143,7 +143,7 @@ export const projects = [
     image: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80',
     techStack: ['React', 'Vite', 'Tailwind CSS', 'Lucide Icons'],
     client: 'Personal Portfolio',
-    liveUrl: 'https://thongchai-theta.vercel.app',
+    liveUrl: 'https://portfolio.thongchai.online',
     githubUrl: 'https://github.com/Devving88/thongchai',
   },
   {
